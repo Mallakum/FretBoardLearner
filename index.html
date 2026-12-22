@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fretboard</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">Fretboard</span>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Main sections">
+        <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="explore" id="tab-btn-explore">Explore</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="extend" id="tab-btn-extend">Extend</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="learn" id="tab-btn-learn">Learn</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="quiz" id="tab-btn-quiz">Quiz</button>
+      </nav>
+
+      <button class="icon-btn is-on" id="global-sound-btn" aria-pressed="true" title="Toggle sound">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path class="sound-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path class="sound-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span class="sr-only">Toggle sound</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== TAB 1: EXPLORE (DEFAULT) ==================== -->
+    <section class="tab-panel is-active" id="panel-explore" role="tabpanel" aria-labelledby="tab-btn-explore">
+      <div class="toolbar">
+        <label class="field">
+          <span class="field-label">Key</span>
+          <select id="ex-key-select" class="select-input select-sm"></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Scale</span>
+          <select id="ex-scale-select" class="select-input"></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Chord</span>
+          <select id="ex-chord-preset" class="select-input"></select>
+        </label>
+
+        <button class="btn btn-secondary btn-sm is-hidden" id="ex-strum-btn">Strum</button>
+
+        <div class="toolbar-right">
+          <button class="btn btn-ghost btn-sm" id="ex-guide-toggle" aria-expanded="true" title="How to use Explore">? Guide</button>
+          <button class="more-toggle" id="ex-more-toggle" aria-expanded="false" aria-controls="ex-more-panel">
+            <span>More</span>
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Beginner Quick-Start Guide (dismissible, re-open anytime with "? Guide") -->
+      <div class="guide-card" id="ex-guide-box">
+        <div class="guide-content">
+          <p class="guide-heading">Quick start — what you're looking at</p>
+          <ol class="guide-steps">
+            <li><strong>The amber frame is your box</strong> (frets 5–8 in A). Tap any dot on the neck to hear that note.</li>
+            <li><strong>Pick a Chord above</strong> (like <strong>A7</strong>) to highlight its notes in gold inside the scale — and see the chord shape + recipe below.</li>
+            <li><strong>Tap Box 1–5</strong> under the neck to see how shapes move, or switch <strong>Notes ↔ Intervals</strong> to see why licks work in any key.</li>
+          </ol>
+        </div>
+        <div class="guide-actions">
+          <button class="btn btn-primary btn-sm" id="ex-try-a7-btn">Try: A7 in Box 1</button>
+          <button class="btn btn-ghost btn-sm" id="ex-guide-dismiss">Got it</button>
+        </div>
+      </div>
+
+      <!-- Collapsed by default: Triads, Chords in Scale, Scales for Chord, Compare, Full Library -->
+      <div class="more-panel is-collapsed" id="ex-more-panel">
+        <div class="more-section">
+          <span class="more-heading">Tools</span>
+          <div class="more-col">
+            <div class="segmented segmented-sm" id="ex-tool-picker" role="group" aria-label="Explore tool">
+              <button class="seg-btn is-active" data-tool="chord">Chord in Scale</button>
+              <button class="seg-btn" data-tool="triads">3-String Triads</button>
+              <button class="seg-btn" data-tool="chordsInScale">Chords in Scale</button>
+              <button class="seg-btn" data-tool="scalesForChord">Scales for Chord</button>
+            </div>
+            <p class="more-help" id="ex-tool-help"></p>
+          </div>
+        </div>
+
+        <div class="more-section" id="ex-custom-chord-section">
+          <span class="more-heading">Any chord</span>
+          <div class="more-row">
+            <select id="ex-chord-root" class="select-input select-sm" aria-label="Chord root"></select>
+            <select id="ex-chord-type" class="select-input" aria-label="Chord type"></select>
+            <label class="toggle-chip">
+              <input type="checkbox" id="ex-extended-toggle">
+              <span>Blues extensions (9, 13, 7#9)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="more-section is-hidden" id="ex-triad-section">
+          <span class="more-heading">Triad shape</span>
+          <div class="more-row">
+            <select id="ex-triad-stringset" class="select-input select-sm" aria-label="String set">
+              <option value="0">Strings 1–3 (high)</option>
+              <option value="1">Strings 2–4 (mid)</option>
+              <option value="2">Strings 3–5 (warm)</option>
+              <option value="3">Strings 4–6 (low)</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="ex-triad-prev" title="Previous shape">&larr;</button>
+            <span class="stepper-label" id="ex-triad-index">1/3</span>
+            <button class="btn btn-ghost btn-sm" id="ex-triad-next" title="Next shape">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="more-section is-hidden" id="ex-diatonic-section">
+          <span class="more-heading">Chord size</span>
+          <div class="more-row">
+            <div class="segmented segmented-sm" id="ex-diatonic-size">
+              <button class="seg-btn is-active" data-size="triad">3-note Triads</button>
+              <button class="seg-btn" data-size="seventh">4-note 7ths</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="more-section">
+          <span class="more-heading">Scales &amp; view</span>
+          <div class="more-row">
+            <label class="toggle-chip">
+              <input type="checkbox" id="ex-allscales-toggle">
+              <span>All scales &amp; modes</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Compare</span>
+              <select id="ex-compare-select" class="select-input"></select>
+            </label>
+            <div class="segmented segmented-sm" id="ex-accidental-picker">
+              <button class="seg-btn is-active" data-accidental="sharps">#</button>
+              <button class="seg-btn" data-accidental="flats">b</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional strip for Chords in Scale / Scales for Chord -->
+      <div class="picker-strip is-hidden" id="ex-dynamic-strip"></div>
+
+      <!-- Main Fretboard -->
+      <div class="fretboard-stage">
+        <div class="fretboard-scroll" id="ex-fretboard-scroll">
+          <div id="ex-fretboard"></div>
+        </div>
+        <p class="scroll-hint">Swipe sideways to see higher frets</p>
+      </div>
+
+      <!-- Quiet bottom bar: Box overlay selector + Notes/Intervals -->
+      <div class="under-bar">
+        <div class="box-pills" id="ex-box-pills" role="group" aria-label="Box overlay">
+          <span class="field-label">Show box</span>
+          <button class="pill-btn" data-box="all">Full neck</button>
+          <button class="pill-btn is-active" data-box="1">Box 1</button>
+          <button class="pill-btn" data-box="2">Box 2</button>
+          <button class="pill-btn" data-box="3">Box 3</button>
+          <button class="pill-btn" data-box="4">Box 4</button>
+          <button class="pill-btn" data-box="5">Box 5</button>
+        </div>
+
+        <div class="segmented segmented-sm" id="ex-label-picker" role="group" aria-label="Label style">
+          <button class="seg-btn is-active" data-label="notes">Notes (A C D)</button>
+          <button class="seg-btn" data-label="intervals">Intervals (R b3 4)</button>
+        </div>
+      </div>
+
+      <div class="caption-row">
+        <p class="caption-text" id="ex-caption"></p>
+        <div class="mini-legend">
+          <span class="legend-item"><i class="dot-swatch c-root"></i>Root (home)</span>
+          <span class="legend-item"><i class="dot-swatch c-scale"></i>Scale note</span>
+          <span class="legend-item is-hidden" id="ex-legend-chord"><i class="dot-swatch c-chord"></i>Chord note</span>
+          <span class="legend-item is-hidden" id="ex-legend-grip"><i class="ring-swatch-sm"></i>Chord grip</span>
+        </div>
+      </div>
+
+      <!-- Chord shape diagram + what makes up the chord (only visible when a chord is selected) -->
+      <div class="chord-card is-hidden" id="ex-chord-card">
+        <div class="chord-card-diagram">
+          <div id="ex-chord-diagram"></div>
+          <div class="chord-shape-nav">
+            <button class="btn btn-ghost btn-xs" id="ex-shape-prev" title="Previous voicing">&larr;</button>
+            <span class="chord-shape-name" id="ex-shape-name">Open</span>
+            <button class="btn btn-ghost btn-xs" id="ex-shape-next" title="Next voicing">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="chord-card-info">
+          <div class="chord-card-head">
+            <div>
+              <span class="chord-card-title" id="ex-chord-title">A7</span>
+              <span class="chord-card-type" id="ex-chord-subtitle">Dominant 7</span>
+            </div>
+            <label class="toggle-chip">
+              <input type="checkbox" id="ex-show-grip" checked>
+              <span>Outline shape on neck</span>
+            </label>
+          </div>
+          <p class="chord-card-recipe" id="ex-chord-recipe"></p>
+          <div class="chord-parts" id="ex-chord-parts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: EXTEND THE NECK ==================== -->
+    <section class="tab-panel" id="panel-extend" role="tabpanel" aria-labelledby="tab-btn-extend">
+      <div class="toolbar">
+        <label class="field">
+          <span class="field-label">Key</span>
+          <select id="ext-key-select" class="select-input select-sm"></select>
+        </label>
+
+        <button class="btn btn-primary" id="ext-play-btn">Play Run</button>
+
+        <div class="more-row">
+          <button class="btn btn-secondary btn-sm" id="ext-prev-step" title="Previous note">&larr; Step</button>
+          <button class="btn btn-secondary btn-sm" id="ext-next-step" title="Next note">Step &rarr;</button>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Speed</span>
+          <select id="ext-speed-select" class="select-input select-sm">
+            <option value="780">Slow</option>
+            <option value="520" selected>Medium</option>
+            <option value="320">Fast</option>
+          </select>
+        </label>
+
+        <label class="toggle-chip">
+          <input type="checkbox" id="ext-loop-toggle" checked>
+          <span>Loop</span>
+        </label>
+      </div>
+
+      <div class="learn-nav" id="ext-route-nav" role="group" aria-label="Box connection routes"></div>
+
+      <article class="learn-card">
+        <h2 class="learn-title" id="ext-title"></h2>
+        <p class="learn-body" id="ext-summary"></p>
+        <p class="ext-cue" id="ext-cue"></p>
+      </article>
+
+      <div class="fretboard-stage">
+        <div class="fretboard-scroll">
+          <div id="ext-fretboard"></div>
+        </div>
+        <p class="scroll-hint">Swipe sideways to see higher frets</p>
+      </div>
+
+      <div class="caption-row">
+        <p class="caption-text">Tap any fret to hear it, or use <strong>&larr; Step / Step &rarr;</strong> to follow along slowly with your guitar.</p>
+        <div class="mini-legend">
+          <span class="legend-item"><i class="ring-swatch-sm"></i>Shared bridge note</span>
+          <span class="legend-item"><i class="dot-swatch c-slide"></i>Slide / active note</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LEARN ==================== -->
+    <section class="tab-panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-btn-learn">
+      <div class="learn-nav" id="learn-nav" role="group" aria-label="Lessons"></div>
+
+      <article class="learn-card">
+        <h2 class="learn-title" id="learn-title"></h2>
+        <p class="learn-body" id="learn-body"></p>
+        <div class="learn-try" id="learn-try-box">
+          <span class="learn-try-label">Try on guitar</span>
+          <p class="learn-try-text" id="learn-try-text"></p>
+        </div>
+        <div class="learn-steps" id="learn-steps"></div>
+        <p class="learn-step-note" id="learn-step-note"></p>
+      </article>
+
+      <div class="fretboard-stage">
+        <div class="fretboard-scroll">
+          <div id="learn-fretboard"></div>
+        </div>
+        <p class="scroll-hint">Swipe sideways to see higher frets</p>
+      </div>
+
+      <div class="chord-card is-hidden" id="learn-chord-preview">
+        <div class="chord-card-diagram">
+          <div id="learn-chord-diagram"></div>
+          <button class="btn btn-secondary btn-sm" id="learn-hear-btn">Strum</button>
+        </div>
+        <div class="chord-card-info">
+          <div class="chord-card-head">
+            <span class="chord-card-title" id="learn-chord-name"></span>
+          </div>
+          <p class="chord-card-recipe" id="learn-chord-recipe"></p>
+          <div class="chord-parts" id="learn-chord-parts"></div>
+        </div>
+      </div>
+
+      <div class="learn-footer">
+        <div class="more-row">
+          <button class="btn btn-ghost btn-sm" id="learn-prev-btn">&larr; Previous</button>
+          <button class="btn btn-ghost btn-sm" id="learn-next-btn">Next &rarr;</button>
+        </div>
+        <button class="btn btn-primary btn-sm" id="learn-cta-btn"></button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: QUIZ ==================== -->
+    <section class="tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz">
+      <div class="toolbar">
+        <div class="segmented" id="quiz-mode-picker" role="group" aria-label="Quiz mode">
+          <button class="seg-btn is-active" data-drill="name">Name the Note</button>
+          <button class="seg-btn" data-drill="find">Find the Note</button>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Key</span>
+          <select id="quiz-top-key-select" class="select-input select-sm"></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Area</span>
+          <select id="quiz-scope-select" class="select-input"></select>
+        </label>
+
+        <div class="stat-pill" title="Current streak">
+          <span class="stat-label">Streak</span>
+          <span class="stat-value" id="quiz-streak">0</span>
+        </div>
+
+        <div class="stat-pill is-hidden" id="quiz-timer-pill">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="quiz-timer">60s</span>
+        </div>
+
+        <button class="more-toggle" id="quiz-more-toggle" aria-expanded="false" aria-controls="quiz-more-panel">
+          <span>More</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="more-panel is-collapsed" id="quiz-more-panel">
+        <div class="more-section">
+          <span class="more-heading">Extra drills</span>
+          <div class="more-row">
+            <div class="segmented segmented-sm" id="quiz-extra-picker">
+              <button class="seg-btn" data-drill="interval">Interval Hunter</button>
+              <button class="seg-btn" data-drill="ear">Ear Intervals</button>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="quiz-heatmap-btn" aria-pressed="false">Mastery Heatmap</button>
+            <button class="btn btn-ghost btn-sm" id="quiz-reset-heatmap">Reset</button>
+          </div>
+        </div>
+
+        <div class="more-section">
+          <span class="more-heading">Settings</span>
+          <div class="more-row">
+            <label class="field">
+              <span class="field-label">Notes</span>
+              <select id="quiz-filter-mode" class="select-input">
+                <option value="natural">Natural (A–G)</option>
+                <option value="scale">Selected key &amp; scale</option>
+                <option value="chromatic">All 12 notes</option>
+              </select>
+            </label>
+            <span class="more-row is-hidden" id="quiz-scale-controls">
+              <select id="quiz-key-select" class="select-input select-sm" aria-label="Quiz key"></select>
+              <select id="quiz-scale-select" class="select-input" aria-label="Quiz scale"></select>
+            </span>
+            <label class="toggle-chip">
+              <input type="checkbox" id="quiz-timed-toggle">
+              <span>60s timed</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="quiz-weak-toggle">
+              <span>Weak spots</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-card" id="quiz-prompt-card">
+        <div class="prompt-main">
+          <p class="prompt-text" id="quiz-prompt-text">Name the highlighted note</p>
+          <p class="prompt-sub" id="quiz-prompt-sub"></p>
+        </div>
+        <div class="prompt-actions">
+          <button class="btn btn-secondary btn-sm is-hidden" id="quiz-replay-btn">Replay</button>
+          <button class="btn btn-primary btn-sm is-hidden" id="quiz-start-timed-btn">Start 60s</button>
+          <button class="btn btn-ghost btn-sm" id="quiz-skip-btn">Skip</button>
+        </div>
+      </div>
+
+      <div class="fretboard-stage">
+        <div class="fretboard-scroll">
+          <div id="quiz-fretboard"></div>
+        </div>
+        <p class="scroll-hint">Swipe sideways to see higher frets</p>
+      </div>
+
+      <div class="answer-tray is-hidden" id="quiz-answer-tray" role="group" aria-label="Answer choices"></div>
+
+      <div class="heatmap-legend is-hidden" id="quiz-heatmap-legend">
+        <span class="legend-item"><i class="dot-swatch swatch-unseen"></i>Unseen</span>
+        <span class="legend-item"><i class="dot-swatch swatch-weak"></i>Needs work</span>
+        <span class="legend-item"><i class="dot-swatch swatch-mid"></i>Getting there</span>
+        <span class="legend-item"><i class="dot-swatch swatch-strong"></i>Solid</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/theory.js?v=6"></script>
+  <script src="js/audio.js?v=6"></script>
+  <script src="js/fretboard.js?v=6"></script>
+  <script src="js/game.js?v=6"></script>
+  <script src="js/extend.js?v=6"></script>
+  <script src="js/learn.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
+</body>
+</html>
