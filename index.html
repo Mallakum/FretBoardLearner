@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fretboard</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <header class="app-header">
@@ -21,14 +21,22 @@
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="quiz" id="tab-btn-quiz">Quiz</button>
       </nav>
 
-      <button class="icon-btn is-on" id="global-sound-btn" aria-pressed="true" title="Toggle sound">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path class="sound-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path class="sound-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        </svg>
-        <span class="sr-only">Toggle sound</span>
-      </button>
+      <div class="header-sound">
+        <select id="global-voice-select" class="select-input voice-select" aria-label="Instrument sound" title="Instrument sound">
+          <option value="guitar">Clean Guitar</option>
+          <option value="blues">Blues Guitar</option>
+          <option value="piano">Piano</option>
+        </select>
+
+        <button class="icon-btn is-on" id="global-sound-btn" aria-pressed="true" title="Toggle sound">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path class="sound-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path class="sound-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span class="sr-only">Toggle sound</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -419,12 +427,12 @@
     </section>
   </main>
 
-  <script src="js/theory.js?v=6"></script>
-  <script src="js/audio.js?v=6"></script>
-  <script src="js/fretboard.js?v=6"></script>
-  <script src="js/game.js?v=6"></script>
-  <script src="js/extend.js?v=6"></script>
-  <script src="js/learn.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/theory.js?v=7"></script>
+  <script src="js/audio.js?v=7"></script>
+  <script src="js/fretboard.js?v=7"></script>
+  <script src="js/game.js?v=7"></script>
+  <script src="js/extend.js?v=7"></script>
+  <script src="js/learn.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

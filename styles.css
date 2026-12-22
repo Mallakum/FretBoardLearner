@@ -1123,19 +1123,50 @@ html, body {
   font-weight: 700;
 }
 
+.header-sound {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.voice-select {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
 /* ==================== MOBILE ==================== */
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .header-inner {
-    padding: 8px 12px;
+    padding: 8px 10px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .brand-title {
     display: none;
   }
 
+  .tab-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
   .tab-btn {
-    padding: 6px 12px;
+    flex: 1;
+    padding: 6px 8px;
     font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .voice-select {
+    font-size: 0.78rem;
+    padding: 4px 8px;
   }
 
   .app-main {
