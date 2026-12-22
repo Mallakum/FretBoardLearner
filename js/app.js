@@ -11,6 +11,7 @@
 
   const MORE_STORAGE_KEY = 'guitarApp.morePanels.v2';
   const GUIDE_STORAGE_KEY = 'guitarApp.exploreGuideDismissed.v1';
+  const VOICE_STORAGE_KEY = 'guitarApp.soundVoice.v1';
 
   const TOOL_HELP = {
     chord: 'Highlight one chord\'s notes in gold right inside the scale, with its chord box and recipe below.',
@@ -800,6 +801,33 @@
         switchTab(btn.dataset.tab);
       });
     });
+
+    const voiceSelect = $('global-voice-select');
+    if (voiceSelect) {
+      try {
+        const savedVoice = global.localStorage.getItem(VOICE_STORAGE_KEY);
+        if (savedVoice && ['guitar', 'blues', 'piano'].indexOf(savedVoice) !== -1) {
+          Audio.setVoice(savedVoice);
+          voiceSelect.value = savedVoice;
+        }
+      } catch (e) {}
+
+      voiceSelect.addEventListener('change', function (e) {
+        const next = e.target.value;
+        Audio.setVoice(next);
+        try {
+          global.localStorage.setItem(VOICE_STORAGE_KEY, next);
+        } catch (err) {}
+        if (appState.soundEnabled) {
+          // Quick A7 preview chord so the tone change is immediately audible
+          const active = appState._exActiveChord;
+          const midis = (active && active.shape && active.shape.midis)
+            ? active.shape.midis
+            : [45, 52, 55, 61, 64];
+          Audio.strumChord(midis);
+        }
+      });
+    }
 
     $('global-sound-btn').addEventListener('click', function () {
       appState.soundEnabled = !appState.soundEnabled;
