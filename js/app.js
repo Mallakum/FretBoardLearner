@@ -113,6 +113,12 @@
         extend.state.activeStep = -1;
         $('ext-key-select').value = '9';
         switchTab('extend');
+      } else if (action === 'extendDiagonal') {
+        extend.state.keyPc = 9;
+        extend.state.routeId = 'diagonal';
+        extend.state.activeStep = -1;
+        $('ext-key-select').value = '9';
+        switchTab('extend');
       }
     }
   });
@@ -743,6 +749,9 @@
   function switchTab(tabName) {
     if (appState.activeTab === 'extend' && tabName !== 'extend') {
       extend.stop();
+    }
+    if (appState.activeTab === 'learn' && tabName !== 'learn') {
+      learn.stop();
     }
     appState.activeTab = tabName;
 
