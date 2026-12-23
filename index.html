@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fretboard</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <header class="app-header">
@@ -280,17 +280,63 @@
 
     <!-- ==================== TAB 3: LEARN ==================== -->
     <section class="tab-panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-btn-learn">
-      <div class="learn-nav" id="learn-nav" role="group" aria-label="Lessons"></div>
+      <div class="learn-top-row">
+        <div class="learn-nav" id="learn-nav" role="group" aria-label="Lessons"></div>
+        <span class="learn-progress-pill" id="learn-progress-summary">0 of 6 done</span>
+      </div>
 
-      <article class="learn-card">
+      <article class="learn-card" id="learn-stage-card">
+        <div class="learn-meta-row">
+          <div class="learn-meta-left">
+            <span class="phase-badge is-walkthrough" id="learn-phase-badge">Walkthrough</span>
+            <span class="learn-counter" id="learn-counter">Step 1 of 4</span>
+          </div>
+          <div class="learn-dots" id="learn-dots" aria-hidden="true"></div>
+        </div>
+
         <h2 class="learn-title" id="learn-title"></h2>
-        <p class="learn-body" id="learn-body"></p>
+        <p class="learn-step-heading" id="learn-step-heading"></p>
+        <p class="learn-body" id="learn-step-note"></p>
+
         <div class="learn-try" id="learn-try-box">
-          <span class="learn-try-label">Try on guitar</span>
+          <span class="learn-try-label">On your guitar</span>
           <p class="learn-try-text" id="learn-try-text"></p>
         </div>
-        <div class="learn-steps" id="learn-steps"></div>
-        <p class="learn-step-note" id="learn-step-note"></p>
+
+        <div class="learn-feedback is-hidden" id="learn-feedback" role="status" aria-live="polite"></div>
+
+        <div class="learn-action-bar" id="learn-controls">
+          <div class="learn-action-left">
+            <button class="btn btn-primary btn-sm" id="learn-demo-btn">Watch &amp; Hear</button>
+            <label class="field field-inline is-hidden" id="learn-speed-wrap">
+              <span class="field-label">Speed</span>
+              <select id="learn-speed-select" class="select-input select-sm">
+                <option value="740">Slow</option>
+                <option value="480" selected>Medium</option>
+                <option value="300">Fast</option>
+              </select>
+            </label>
+            <button class="btn btn-secondary btn-sm is-hidden" id="learn-hint-btn">Show Hint</button>
+            <button class="btn btn-ghost btn-sm" id="learn-mode-switch-btn">Skip to Practice &rarr;</button>
+          </div>
+          <div class="learn-action-right">
+            <button class="btn btn-ghost btn-sm" id="learn-back-btn">&larr; Back</button>
+            <button class="btn btn-primary btn-sm" id="learn-next-btn">Next &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="learn-complete-card is-hidden" id="learn-complete-card">
+        <div class="learn-complete-copy">
+          <span class="phase-badge is-complete">Lesson Complete</span>
+          <h3 class="learn-complete-title" id="learn-complete-title"></h3>
+          <p class="learn-body" id="learn-complete-text"></p>
+        </div>
+        <div class="learn-complete-actions">
+          <button class="btn btn-secondary btn-sm" id="learn-replay-practice-btn">Practice Again</button>
+          <button class="btn btn-ghost btn-sm" id="learn-cta-btn"></button>
+          <button class="btn btn-primary btn-sm" id="learn-next-lesson-btn">Next Lesson &rarr;</button>
+        </div>
       </article>
 
       <div class="fretboard-stage">
@@ -298,6 +344,10 @@
           <div id="learn-fretboard"></div>
         </div>
         <p class="scroll-hint">Swipe sideways to see higher frets</p>
+      </div>
+
+      <div class="caption-row">
+        <p class="caption-text" id="learn-caption">Tap any dot to hear it, or hit <strong>Watch &amp; Hear</strong> to see the shape animated.</p>
       </div>
 
       <div class="chord-card is-hidden" id="learn-chord-preview">
@@ -312,14 +362,6 @@
           <p class="chord-card-recipe" id="learn-chord-recipe"></p>
           <div class="chord-parts" id="learn-chord-parts"></div>
         </div>
-      </div>
-
-      <div class="learn-footer">
-        <div class="more-row">
-          <button class="btn btn-ghost btn-sm" id="learn-prev-btn">&larr; Previous</button>
-          <button class="btn btn-ghost btn-sm" id="learn-next-btn">Next &rarr;</button>
-        </div>
-        <button class="btn btn-primary btn-sm" id="learn-cta-btn"></button>
       </div>
     </section>
 
@@ -427,12 +469,12 @@
     </section>
   </main>
 
-  <script src="js/theory.js?v=7"></script>
-  <script src="js/audio.js?v=7"></script>
-  <script src="js/fretboard.js?v=7"></script>
-  <script src="js/game.js?v=7"></script>
-  <script src="js/extend.js?v=7"></script>
-  <script src="js/learn.js?v=7"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/theory.js?v=8"></script>
+  <script src="js/audio.js?v=8"></script>
+  <script src="js/fretboard.js?v=8"></script>
+  <script src="js/game.js?v=8"></script>
+  <script src="js/extend.js?v=8"></script>
+  <script src="js/learn.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>
